@@ -53,3 +53,9 @@ class FaceIndex:
             r = rows[np.argmax(sims[rows])]
             out.append(Candidate(str(self.people[pi]), float(best[pi]), str(self.photos[r])))
         return out
+
+    def person_scores(self, query: np.ndarray, politician_id: str) -> list[tuple[str, float]]:
+        """Similarity of the query to each reference photo of one politician, best first."""
+        rows = np.where(self.owners == politician_id)[0]
+        sims = self.embeddings[rows] @ query.astype(np.float32)
+        return sorted(((str(self.photos[r]), float(s)) for r, s in zip(rows, sims)), key=lambda x: -x[1])

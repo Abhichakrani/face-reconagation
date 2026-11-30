@@ -1,4 +1,4 @@
-"""The 15 legislative bodies we cover, and where their member data comes from."""
+"""The legislative bodies we cover (federal, provincial, territorial and big-city councils) and their data sources."""
 from dataclasses import dataclass
 
 
@@ -7,9 +7,9 @@ class Legislature:
     key: str            # our internal id, also used in politician ids
     name: str           # display name
     short: str          # short display name
-    level: str          # "federal" | "provincial" | "territorial"
+    level: str          # "federal" | "provincial" | "territorial" | "municipal"
     province: str | None  # None for federal bodies (members carry their own province)
-    title: str          # member title (MP, MPP, MNA, MLA, MHA, Senator)
+    title: str          # member title (MP, MPP, MNA, MLA, MHA, Senator, Councillor)
     source: str         # "represent" | "senate" | "nunavut" | "nl_assembly"
     represent_set: str | None = None
     wikidata_position: str | None = None
@@ -47,5 +47,34 @@ LEGISLATURES: list[Legislature] = [
     Legislature("nu", "Legislative Assembly of Nunavut", "Nunavut Legislature", "territorial", "NU", "MLA",
                 "nunavut", None, "Q45308607"),
 ]
+
+# Big-city councils (mayor + councillors), all from the Represent API. Keys double as id prefixes.
+_COUNCILS = [
+    # key, Represent set, display name, province
+    ("toronto", "toronto-city-council", "Toronto City Council", "ON"),
+    ("montreal", "conseil-municipal-de-montreal", "Conseil municipal de Montréal", "QC"),
+    ("calgary", "calgary-city-council", "Calgary City Council", "AB"),
+    ("ottawa", "ottawa-city-council", "Ottawa City Council", "ON"),
+    ("edmonton", "edmonton-city-council", "Edmonton City Council", "AB"),
+    ("winnipeg", "winnipeg-city-council", "Winnipeg City Council", "MB"),
+    ("mississauga", "mississauga-city-council", "Mississauga City Council", "ON"),
+    ("vancouver", "vancouver-city-council", "Vancouver City Council", "BC"),
+    ("brampton", "brampton-city-council", "Brampton City Council", "ON"),
+    ("hamilton", "hamilton-city-council", "Hamilton City Council", "ON"),
+    ("quebec-city", "conseil-municipal-de-quebec", "Conseil municipal de Québec", "QC"),
+    ("surrey", "surrey-city-council", "Surrey City Council", "BC"),
+    ("laval", "conseil-municipal-de-laval", "Conseil municipal de Laval", "QC"),
+    ("halifax", "halifax-regional-council", "Halifax Regional Council", "NS"),
+    ("london", "london-city-council", "London City Council", "ON"),
+    ("markham", "markham-city-council", "Markham City Council", "ON"),
+    ("vaughan", "vaughan-city-council", "Vaughan City Council", "ON"),
+    ("gatineau", "conseil-municipal-de-gatineau", "Conseil municipal de Gatineau", "QC"),
+    ("saskatoon", "saskatoon-city-council", "Saskatoon City Council", "SK"),
+    ("kitchener", "kitchener-city-council", "Kitchener City Council", "ON"),
+    ("windsor", "windsor-city-council", "Windsor City Council", "ON"),
+    ("regina", "regina-city-council", "Regina City Council", "SK"),
+]
+LEGISLATURES += [Legislature(key, name, name, "municipal", prov, "Councillor", "represent", rset)
+                 for key, rset, name, prov in _COUNCILS]
 
 BY_KEY = {l.key: l for l in LEGISLATURES}

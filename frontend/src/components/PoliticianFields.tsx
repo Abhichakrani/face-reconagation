@@ -30,6 +30,8 @@ export default function PoliticianFields({ p, compact = false }: { p: Politician
     <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
       <Field label="Position" value={p.role ? `${p.title} · ${p.role}` : p.title} />
       <Field label={p.title === "Senator" ? "Represents" : "Province / territory"} value={p.province_name} />
+      {p.level === "municipal" && <Field label="Council" value={p.legislature_name} />}
+      {p.level === "municipal" && <Field label="Ward" value={p.district} />}
       {p.senate ? (
         <>
           <Field label="Appointed" value={formatDate(p.senate.appointed)} />

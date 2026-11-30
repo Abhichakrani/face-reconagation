@@ -11,7 +11,7 @@ export interface PoliticianSummary {
   province: string | null;
   legislature: string;
   legislature_short: string;
-  level: "federal" | "provincial" | "territorial";
+  level: "federal" | "provincial" | "territorial" | "municipal";
   photo: string | null;
 }
 
@@ -69,6 +69,25 @@ export interface RecognizeResponse {
   elapsed_ms: number;
 }
 
+export interface ComparedFace {
+  image: { width: number; height: number };
+  bbox: [number, number, number, number];
+  faces_found: number;
+}
+
+export interface CompareResponse {
+  score: number;
+  status: MatchStatus;
+  elapsed_ms: number;
+  a: ComparedFace;
+  /** Present when comparing two photos. */
+  b?: ComparedFace;
+  /** Present when comparing a photo with a politician. */
+  politician?: PoliticianDetail;
+  references?: { photo: string; score: number }[];
+  best_overall?: Candidate[];
+}
+
 export interface Meta {
   generated_at: string;
   total: number;
@@ -116,4 +135,19 @@ export function getPolitician(id: string, init?: RequestInit) {
 
 export function getMeta(init?: RequestInit) {
   return request<Meta>("/api/meta", init);
+}
+
+export function getHealth() {
+  return request<{ politicians: number; reference_faces: number; thresholds: { match: number; possible: number } }>(
+    "/api/health",
+  );
+}
+
+/** Compare the main face in `photo` with a politician's reference photos, or with the main face in `other`. */
+export function compareFaces(photo: Blob, target: { politicianId: string } | { other: Blob }) {
+  const body = new FormData();
+  body.append("file", photo, "a.jpg");
+  if ("politicianId" in target) body.append("politician_id", target.politicianId);
+  else body.append("file_b", target.other, "b.jpg");
+  return request<CompareResponse>("/api/compare", { method: "POST", body });
 }

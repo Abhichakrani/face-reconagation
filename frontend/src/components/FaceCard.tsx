@@ -93,8 +93,9 @@ export default function FaceCard({
         <div className="mt-4">
           <h3 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">Not recognised</h3>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            This face doesn&apos;t closely match any sitting federal, provincial or territorial legislator in our
-            database. It may be a candidate, a former politician, a municipal official or a private person.
+            This face doesn&apos;t closely match any sitting politician in our database (federal, provincial,
+            territorial or big-city council). It may be a candidate, a former politician, an official from a smaller
+            municipality or a private person.
           </p>
         </div>
       )}
@@ -122,6 +123,14 @@ export default function FaceCard({
               ))}
             </ul>
           </details>
+        )}
+        {face.candidates.length > 1 && (
+          <Link
+            href={`/compare?ids=${face.candidates.map((c) => c.id).join(",")}`}
+            className="inline-block py-1 text-sm font-medium text-zinc-700 hover:underline dark:text-zinc-300"
+          >
+            ⇄ Compare these candidates side by side
+          </Link>
         )}
         {p && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">

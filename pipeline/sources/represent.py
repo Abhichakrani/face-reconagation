@@ -46,6 +46,7 @@ def fetch(leg: Legislature) -> list[dict]:
             "offices": offices,
             "languages": (r.get("extra") or {}).get("preferred_languages") or [],
             "sources": [{"label": "Represent API (Open North)", "url": f"{BASE}/representatives/{leg.represent_set}/"}]
-            + ([{"label": "Official profile", "url": r["url"]}] if r.get("url") else []),
+            + ([{"label": "Official profile", "url": r["url"]}] if r.get("url") else
+               [{"label": "Official website", "url": r["source_url"]}] if r.get("source_url") else []),
         })
     return out

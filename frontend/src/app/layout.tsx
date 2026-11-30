@@ -10,12 +10,13 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: { default: "PolitiScan · Who's on this poster?", template: "%s · PolitiScan" },
   description:
-    "Upload a poster or photo and identify Canadian MPs, senators and provincial/territorial legislators with face recognition.",
+    "Upload a poster or photo and identify Canadian MPs, senators, provincial/territorial legislators and big-city mayors and councillors with face recognition.",
 };
 
 const NAV = [
   { href: "/", label: "Scan" },
   { href: "/politicians", label: "Directory" },
+  { href: "/compare", label: "Compare" },
   { href: "/about", label: "How it works" },
 ];
 

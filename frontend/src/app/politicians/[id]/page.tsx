@@ -58,6 +58,14 @@ export default async function PoliticianPage({ params }: Props) {
           <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">{p.name}</h1>
           <Subtitle party={p.party} district={p.district} chamber={p.legislature_name} />
           {p.description && <p className="mt-3 text-zinc-600 dark:text-zinc-400">{titleCase(p.description)}</p>}
+          <div className="mt-4 flex flex-wrap gap-2 text-sm">
+            <Link href={`/compare?verify=${p.id}`} className="rounded-full bg-zinc-900 px-4 py-2 font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900">
+              Verify a photo of {p.first_name || p.name}
+            </Link>
+            <Link href={`/compare?ids=${p.id}`} className="rounded-full px-4 py-2 font-medium ring-1 ring-zinc-300 hover:bg-zinc-50 dark:ring-zinc-700 dark:hover:bg-zinc-800">
+              Compare with others
+            </Link>
+          </div>
 
           <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
             <PoliticianFields p={p} />

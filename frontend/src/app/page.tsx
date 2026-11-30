@@ -14,7 +14,7 @@ const STEPS = [
   },
   {
     title: "Matched & explained",
-    body: "Compared with 1,200+ legislators. You get party, riding, background and sources.",
+    body: "Compared with 1,600+ politicians. You get party, riding, background and sources.",
     icon: "M9 12l2 2 4-4M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z",
   },
 ];
@@ -25,14 +25,14 @@ export default function Home() {
       <section className="rise mx-auto max-w-3xl text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white/70 px-3 py-1 text-xs font-medium text-red-700 shadow-sm backdrop-blur dark:border-red-900 dark:bg-zinc-900/70 dark:text-red-300">
           <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-          MPs · Senators · Provincial &amp; territorial legislators
+          MPs · Senators · Provincial legislators · City councils
         </span>
         <h1 className="mt-6 text-5xl font-semibold tracking-tight text-zinc-900 sm:text-6xl dark:text-zinc-50">
           Who&apos;s on this{" "}
           <span className="bg-gradient-to-r from-red-600 via-rose-500 to-orange-500 bg-clip-text text-transparent">poster?</span>
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-          Drop in a political poster or photo. PolitiScan finds every face and tells you which Canadian legislator it
+          Drop in a political poster or photo. PolitiScan finds every face and tells you which Canadian politician it
           is — in under a second.
         </p>
       </section>

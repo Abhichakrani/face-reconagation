@@ -15,15 +15,16 @@ export default function CoverageStats() {
   const count = (level: string) =>
     meta.legislatures.filter((l) => l.level === level).reduce((n, l) => n + l.count, 0);
   const stats = [
-    ["Legislators", meta.total.toLocaleString()],
+    ["Politicians", meta.total.toLocaleString()],
     ["Federal", count("federal").toLocaleString()],
     ["Provincial", count("provincial").toLocaleString()],
     ["Territorial", count("territorial").toLocaleString()],
+    ["Municipal", count("municipal").toLocaleString()],
   ];
 
   return (
     <div className="mx-auto mt-16 max-w-5xl">
-      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-5">
         {stats.map(([label, value], i) => (
           <div
             key={label}

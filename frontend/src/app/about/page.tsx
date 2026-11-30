@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "How it works" };
 const STEPS = [
   {
     title: "1 · Collect",
-    body: "A Python pipeline pulls every sitting legislator from 15 legislatures — the House of Commons, the Senate and all 13 provincial and territorial assemblies — with their official portraits.",
+    body: "A Python pipeline pulls every sitting legislator from 15 legislatures — the House of Commons, the Senate and all 13 provincial and territorial assemblies — plus the mayors and councillors of 22 large cities, with their official portraits.",
   },
   {
     title: "2 · Enrich",
@@ -22,7 +22,7 @@ const STEPS = [
 ];
 
 const SOURCES = [
-  ["Open North Represent API", "MPs and 11 provincial/territorial legislatures: names, ridings, parties, photos, contact details", "https://represent.opennorth.ca"],
+  ["Open North Represent API", "MPs, 11 provincial/territorial legislatures and 22 city councils: names, ridings/wards, parties, photos, contact details", "https://represent.opennorth.ca"],
   ["Senate of Canada", "Senators, affiliations, appointment and retirement dates", "https://sencanada.ca/en/senators/"],
   ["NL House of Assembly", "Newfoundland and Labrador members (official list)", "https://www.assembly.nl.ca/Members/members.aspx"],
   ["Legislative Assembly of Nunavut", "Nunavut MLAs (consensus government, no parties)", "https://www.assembly.nu.ca/members/mla"],
@@ -58,7 +58,7 @@ export default function About() {
           similar enough to be confident. Compare the other candidates listed on the card.
         </li>
         <li>
-          <span className="font-semibold text-zinc-600 dark:text-zinc-400">Not recognised</span> — no legislator in the
+          <span className="font-semibold text-zinc-600 dark:text-zinc-400">Not recognised</span> — no politician in the
           database is close enough. The system deliberately says “unknown” instead of guessing.
         </li>
       </ul>
@@ -66,7 +66,8 @@ export default function About() {
       <h2 className="mt-12 text-xl font-semibold text-zinc-900 dark:text-zinc-50">Limitations</h2>
       <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
         <li>Most backbenchers have a single official portrait, so heavily edited, stylised or low-resolution faces may be missed.</li>
-        <li>Only sitting federal, provincial and territorial legislators are covered — not candidates, mayors or former politicians.</li>
+        <li>Sitting federal, provincial and territorial legislators plus 22 big-city councils are covered — not candidates, former politicians or smaller municipalities. Some city websites block photo downloads, so a few councils are listed but can&apos;t be face-matched.</li>
+        <li>To double-check a result, use <a className="underline" href="/compare">Compare</a> to score a photo directly against one person&apos;s reference photos.</li>
         <li>Profile details come from public sources and may be incomplete or out of date. Always verify with the linked sources.</li>
         <li>Face recognition can be wrong. Never use these results as the sole basis for any decision about a person.</li>
       </ul>

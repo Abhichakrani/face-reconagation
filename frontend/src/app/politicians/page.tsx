@@ -62,21 +62,25 @@ export default function Directory() {
     <div>
       <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Directory</h1>
       <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-        Every sitting legislator in the face database{meta ? ` — ${meta.total.toLocaleString()} people across ${meta.legislatures.length} legislatures` : ""}.
+        Every sitting politician in the face database{meta ? ` — ${meta.total.toLocaleString()} people across ${meta.legislatures.length} legislatures and city councils` : ""}.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-3">
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search name, riding, party…"
+          placeholder="Search name, riding, ward, party…"
           aria-label="Search"
           className={`${select} min-w-0 flex-1 basis-64`}
         />
         <select value={legislature} onChange={(e) => setLegislature(e.target.value)} className={select} aria-label="Legislature">
-          <option value="">All legislatures</option>
-          {meta?.legislatures.map((l) => (
-            <option key={l.key} value={l.key}>{l.name} ({l.count})</option>
+          <option value="">All legislatures &amp; councils</option>
+          {(["federal", "provincial", "territorial", "municipal"] as const).map((level) => (
+            <optgroup key={level} label={level === "municipal" ? "City councils" : `${level[0].toUpperCase()}${level.slice(1)}`}>
+              {meta?.legislatures.filter((l) => l.level === level).map((l) => (
+                <option key={l.key} value={l.key}>{l.name} ({l.count})</option>
+              ))}
+            </optgroup>
           ))}
         </select>
         <select value={province} onChange={(e) => setProvince(e.target.value)} className={select} aria-label="Province">
@@ -109,7 +113,7 @@ export default function Directory() {
                 <span className="block truncate font-medium text-zinc-900 dark:text-zinc-100">{p.name}</span>
                 <span className="flex items-center gap-1.5 truncate text-xs text-zinc-500">
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: partyColor(p.party) }} />
-                  <span className="truncate">{p.party ?? "Independent"}</span>
+                  <span className="truncate">{p.party ?? (p.level === "municipal" ? p.title : "Independent")}</span>
                 </span>
                 <span className="block truncate text-xs text-zinc-500">{[p.district, p.legislature_short].filter(Boolean).join(" · ")}</span>
               </span>

@@ -1,8 +1,10 @@
-"""Step 1 of the pipeline: fetch every sitting legislator in Canada and write data/politicians.json.
+"""Step 1 of the pipeline: fetch every sitting legislator (and big-city council) in Canada and write
+data/politicians.json.
 
 Usage:
-    python -m pipeline.build_dataset                 # all 15 legislatures
+    python -m pipeline.build_dataset                 # everything
     python -m pipeline.build_dataset --only hoc senate
+    python -m pipeline.build_dataset --level municipal   # just the city councils
     python -m pipeline.build_dataset --no-wikidata   # skip enrichment (faster)
 """
 from __future__ import annotations
@@ -78,8 +80,11 @@ def assign_ids(people: list[dict]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="legislature keys, e.g. hoc senate on")
+    ap.add_argument("--level", nargs="*", help="federal provincial territorial municipal")
     ap.add_argument("--no-wikidata", action="store_true")
     args = ap.parse_args()
+    if args.level:
+        args.only = (args.only or []) + [l.key for l in LEGISLATURES if l.level in args.level]
 
     people: list[dict] = []
     for leg in LEGISLATURES:
