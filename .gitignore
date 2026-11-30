@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated data (rebuild with the pipeline - see README)
+data/
+!data/.gitkeep
+
+# Face models (downloaded automatically on first run)
+models/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

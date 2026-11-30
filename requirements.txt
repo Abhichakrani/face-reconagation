@@ -1,0 +1,12 @@
+# Backend API + data pipeline (Python 3.11+)
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+insightface==2.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+scikit-image==0.26.0
+requests==2.34.2
+beautifulsoup4==4.15.0
+tqdm==4.70.1

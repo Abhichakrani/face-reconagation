@@ -1,0 +1,8 @@
+.venv/
+frontend/
+models/
+data/raw/
+data/eval_report.json
+**/__pycache__/
+.git/
+*.md

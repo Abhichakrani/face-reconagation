@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfaf9;
+  --foreground: #18181b;
+  --glow-1: rgba(239, 68, 68, 0.16);
+  --glow-2: rgba(59, 130, 246, 0.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #f4f4f5;
+    --glow-1: rgba(239, 68, 68, 0.14);
+    --glow-2: rgba(59, 130, 246, 0.1);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* soft coloured glow behind the top of every page */
+.bg-glow {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 640px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 320px at 20% 0%, var(--glow-1), transparent 70%),
+    radial-gradient(640px 360px at 85% 10%, var(--glow-2), transparent 70%);
+}
+
+/* subtle dotted grid used in the drop zone */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(113, 113, 122, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* scanning line animation shown over the poster while it is analysed */
+@keyframes scan {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ef4444, transparent);
+  box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.45);
+  animation: scan 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.5s ease-out both;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
