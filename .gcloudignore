@@ -1,0 +1,16 @@
+# Files NOT uploaded by `gcloud run deploy --source .` (see deploy/deploy_cloud_run.cmd).
+# Unlike .gitignore, data/ IS uploaded: the Dockerfile copies the face index and photos into the image.
+# Models are not uploaded: the Dockerfile downloads them during the build.
+.git/
+.gitignore
+.venv/
+**/__pycache__/
+*.pyc
+frontend/
+models/
+pipeline/
+deploy/
+data/raw/
+data/eval_report.json
+.env
+.env.*
